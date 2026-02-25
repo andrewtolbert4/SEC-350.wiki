@@ -77,7 +77,7 @@ From fw01 → jump
 On jump, append key to authorized_keys (use tee to avoid permission issues)
 "cat ~/jump-andrewt.pub | sudo tee -a /home/andrewt-jump/.ssh/authorized_keys"
 
-# Fix ownership
+Fix ownership
 sudo chown andrewt-jump:andrewt-jump /home/andrewt-jump/.ssh/authorized_keys
 
 **Port Forward TCP/22 to Jump**
@@ -112,7 +112,7 @@ On mgmt01: download the Wazuh agent .deb package
 wget https://packages.wazuh.com/4.x/apt/pool/main/w/wazuh-agent/wazuh-agent_4.x.x-1_amd64.deb
 
 SCP from mgmt01 to jump
-scp wazuh-agent_*.deb andrewt@172.16.50.4:~/
+"scp wazuh-agent_*.deb andrewt@172.16.50.4:~/"
 
 On jump: install the agent
 sudo WAZUH_MANAGER='172.16.200.10' dpkg -i wazuh-agent_*.deb
