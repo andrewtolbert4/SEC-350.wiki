@@ -69,13 +69,13 @@ sudo chmod 700 /home/andrewt-jump/.ssh
 sudo chmod 600 /home/andrewt-jump/.ssh/authorized_keys
 
 From rw01 → fw01 (temporarily allow SSH on all interfaces if needed)
-"scp ~/keys/jump-andrewt.pub vyos@10.0.17.132:~/"
+"scp /keys/jump-andrewt.pub vyos@10.0.17.132:~/"
 
 From fw01 → jump
-"scp ~/jump-andrewt.pub champuser@172.16.50.4:~/"
+"scp /jump-andrewt.pub champuser@172.16.50.4:~/"
 
 On jump, append key to authorized_keys (use tee to avoid permission issues)
-"cat ~/jump-andrewt.pub | sudo tee -a /home/andrewt-jump/.ssh/authorized_keys"
+"cat /jump-andrewt.pub | sudo tee -a /home/andrewt-jump/.ssh/authorized_keys"
 
 Fix ownership
 sudo chown andrewt-jump:andrewt-jump /home/andrewt-jump/.ssh/authorized_keys
