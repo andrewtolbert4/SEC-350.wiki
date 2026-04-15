@@ -15,6 +15,7 @@ set interfaces ethernet eth2 hw-id 'bc:24:11:e3:69:7b'
 
 set interfaces loopback lo
 
+
 **TCP**
 
 set firewall group port-group AD_TCP_PORTS port '53'
@@ -161,6 +162,7 @@ set firewall ipv4 name WAN-to-LAN rule 30 action 'accept'
 set firewall ipv4 name WAN-to-LAN rule 30 description 'RDP to WKS01'
 set firewall ipv4 name WAN-to-LAN rule 30 destination port '3389'
 set firewall ipv4 name WAN-to-LAN rule 30 protocol 'tcp'
+
 **ZONES**
 
 set firewall zone DMZ default-action 'drop'
