@@ -143,11 +143,17 @@ cat dns.log | grep google.com
 
 timeout 120 tcpdump -i eth0 -w /tmp/traveler_capture.pcap
 
-scp /tmp/traveler_capture.pcap andrewt@172.16.50.6:/home/andrewt/traveler_capture.pcap
+scp /tmp/traveler_capture.pcap 
+andrewt@172.16.50.6:/home/andrewt/traveler_capture.pcap
+
 rm -f *.log
+
 /opt/zeek/bin/zeek -C -r /home/andrewt/traveler_capture.pcap policy/tuning/json-logs.zeek
+
 cat http.log | grep 10.0.17
+
 cat ssh.log | grep 10.0.17
+
 cat rdp.log | grep 10.0.17
 
 
